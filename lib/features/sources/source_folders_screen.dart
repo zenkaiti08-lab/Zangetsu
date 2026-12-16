@@ -15,9 +15,20 @@ class SourceFolderStore {
   static Future<Box<dynamic>> _box() async =>
       Hive.isBoxOpen(boxName) ? Hive.box<dynamic>(boxName) : openBoxSafely<dynamic>(boxName);
 
+  static const _defaultFolders = <String>[
+    'Anime',
+    'Movies & TV',
+    'Manga',
+    'NSFW',
+  ];
+
   static Future<List<String>> folders() async {
-    final raw = (await _box()).get(_foldersKey);
-    return raw is List ? raw.whereType<String>().toList() : <String>[];
+    final box = await _box();
+    final raw = box.get(_foldersKey);
+    if (raw is List) return raw.whereType<String>().toList();
+    // Seed once only. An intentionally emptied folder list stays empty.
+    await box.put(_foldersKey, _defaultFolders);
+    return List<String>.from(_defaultFolders);
   }
 
   static Future<Map<String, String>> assignments() async {
