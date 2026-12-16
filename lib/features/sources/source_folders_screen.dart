@@ -246,7 +246,7 @@ class _SourceFoldersScreenState extends State<SourceFoldersScreen> {
           ]),
         ),
         if (sources.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(16, 4, 16, 16),
             child: Align(alignment: AlignmentDirectional.centerStart,
                 child: Text('No sources here yet.', style: AppText.caption)),
@@ -286,7 +286,7 @@ class _SourceFoldersScreenState extends State<SourceFoldersScreen> {
                         style: AppText.caption),
                     const SizedBox(height: 16),
                     if (_folders.isEmpty)
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.only(bottom: 12),
                         child: Text('Create your first folder, then move sources using the folder icon.',
                             style: AppText.caption),
@@ -297,10 +297,10 @@ class _SourceFoldersScreenState extends State<SourceFoldersScreen> {
                     _section('Unfiled', sources.where((s) =>
                         !_folders.contains(_assignments[s.id])).toList()),
                     if (sources.isEmpty)
-                      const Padding(padding: EdgeInsets.all(20),
+                      Padding(padding: EdgeInsets.all(20),
                           child: Text('No visible installed sources.')),
                     if (_assignments.keys.any((id) => !visibleIds.contains(id)))
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.only(top: 8),
                         child: Text('Some saved assignments belong to sources that are disabled, unavailable, or hidden by privacy settings. They remain saved.',
                             style: AppText.caption),
