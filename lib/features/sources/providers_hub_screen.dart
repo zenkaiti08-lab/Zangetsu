@@ -31,6 +31,7 @@ import 'lnreader_sources_screen.dart';
 import 'mangayomi_sources_screen.dart';
 import 'mihon_sources_screen.dart';
 import 'nuvio_sources_screen.dart';
+import 'source_folders_screen.dart';
 import 'zangetsu_sources_screen.dart';
 import '../../l10n/l10n.dart';
 import 'package:watch_app/features/settings/settings_route.dart';
@@ -199,6 +200,18 @@ class _HubPhoneView extends StatelessWidget {
             totalUpdates: totalUpdates,
           ),
           const SizedBox(height: 24),
+          const _SectionLabel('ORGANIZE'),
+          const SizedBox(height: 12),
+          _EcoRow(
+            icon: Icons.folder_copy_outlined,
+            title: 'Custom folders',
+            desc: 'Organize sources from all providers',
+            info: 'Saved on this device',
+            active: false,
+            updateCount: 0,
+            onTap: () => open(const SourceFoldersScreen()),
+          ),
+          const SizedBox(height: 28),
           if (mangayomi != null) ...[
             const _SectionLabel('ALL'),
             const SizedBox(height: 12),
