@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 
+import '../../core/hive/safe_box.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/ui/source_switcher.dart';
@@ -12,7 +13,7 @@ class SourceFolderStore {
   static const _assignmentsKey = 'assignments';
 
   static Future<Box<dynamic>> _box() async =>
-      Hive.isBoxOpen(boxName) ? Hive.box<dynamic>(boxName) : Hive.openBox<dynamic>(boxName);
+      Hive.isBoxOpen(boxName) ? Hive.box<dynamic>(boxName) : openBoxSafely<dynamic>(boxName);
 
   static Future<List<String>> folders() async {
     final raw = (await _box()).get(_foldersKey);
