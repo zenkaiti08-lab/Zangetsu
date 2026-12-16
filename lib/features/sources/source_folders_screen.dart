@@ -207,7 +207,7 @@ class _SourceFoldersScreenState extends State<SourceFoldersScreen> {
       subtitle: source.repo == null ? null : Text(source.repo!),
       trailing: PopupMenuButton<String>(
         tooltip: 'Move source',
-        icon: const Icon(Icons.drive_file_move_outline_rounded),
+        icon: const Icon(Icons.drive_file_move_outline),
         onSelected: (value) async {
           await SourceFolderStore.move(source.id, value == '__unfiled__' ? null : value);
           await _reload();
